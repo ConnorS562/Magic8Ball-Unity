@@ -34,7 +34,7 @@ public class Magic8Ball : MonoBehaviour
         }
     }
 
-    IEnumerator ShakeBall()
+    IEnumerator ShakeBall() // Function that shakes the magic8Ball left and right
     {
         readyToShake = false;
 
@@ -56,12 +56,13 @@ public class Magic8Ball : MonoBehaviour
             yield return null;
         }
 
+        // Reset the magic8Ball's position / set it ready to shake / change the answer text
         magic8Ball.position = originalPosition;
         readyToShake = true;
         SetAnswerText();
     }
 
-    void SetAnswerText()
+    void SetAnswerText() // Function that changes the answer text of the magic8Ball
     {
         int index = Random.Range(0, answers.Length);
 
