@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,19 +20,51 @@ public class Magic8Ball : MonoBehaviour
     };
 
     public TextMeshProUGUI answersText;
+    public Transform magic8Ball;
+    public float animationDuration = 1f;
 
-    void Start()
-    {
-        
-    }
+    private bool readyToShake = true;
+
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && readyToShake)
         {
-            int index = Random.Range(0, answers.Length);
-
-            answersText.text = answers[index];
+            StartCoroutine(ShakeBall());
         }
+    }
+
+    IEnumerator ShakeBall()
+    {
+        readyToShake = false;
+
+        Vector3 originalPosition = magic8Ball.position;
+        int direction = 1;
+        float timer = 0f;
+
+        while (timer < animationDuration)
+        {
+            magic8Ball.position += new Vector3(direction, 0, 0);
+
+            if (magic8Ball.position.x > originalPosition.x + 2 || magic8Ball.position.x < originalPosition.x - 2)
+            {
+                direction *= -1;
+            }
+
+            timer += Time.deltaTime;
+
+            yield return null;
+        }
+
+        magic8Ball.position = originalPosition;
+        readyToShake = true;
+        SetAnswerText();
+    }
+
+    void SetAnswerText()
+    {
+        int index = Random.Range(0, answers.Length);
+
+        answersText.text = answers[index];
     }
 }
